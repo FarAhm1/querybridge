@@ -1,20 +1,44 @@
-export function translateQuery(fields: { value: string; logic: string }[], db: string): string {
-  const joinFields = (andOp: string, orOp: string) => {
-    return fields
-      .map((f, i) => (i > 0 ? ` ${f.logic === 'AND' ? andOp : orOp} ` : '') + `(${f.value})`)
-      .join('')
-  }
+export function translateQuery(
+  fields: { value: string; logic: string }[],
+  db: string,
+  filters?: { year?: string; author?: string; journal?: string; subject?: string }
+): string {
+  // Build the universal query string
+  const universalQuery = fields
+    .map((f, i) => (i > 0 ? ` ${f.logic} ` : '') + f.value)
+    .join('');
 
+  // Database-specific conversion
+  let converted = universalQuery;
   switch (db) {
     case 'pubmed':
-      return joinFields('AND', 'OR')
-    case 'sciencedirect':
-      return joinFields('AND', 'OR')
+      // PubMed: phrases in quotes get [All Fields] tag
+      converted = converted.replace(/"([^"]+)"/g, '("$1"[All Fields])');
+      break;
     case 'scopus':
-      return joinFields('AND', 'OR')
+      // Scopus: phrases in quotes get TITLE-ABS-KEY tag
+      converted = converted.replace(/"([^"]+)"/g, 'TITLE-ABS-KEY("$1")');
+      break;
+    case 'sciencedirect':
+      // ScienceDirect: phrases in quotes, no extra tags
+      converted = converted.replace(/"([^"]+)"/g, '"$1"');
+      break;
     case 'ieee':
-      return joinFields('AND', 'OR')
+      // IEEE: simple quotes
+      converted = converted.replace(/"([^"]+)"/g, '"$1"');
+      break;
     default:
-      return fields.map((f) => f.value).join(' ')
+      break;
   }
+
+  // Add filters
+  let filterStr = '';
+  if (filters) {
+    if (filters.year) filterStr += ` Year:${filters.year}`;
+    if (filters.author) filterStr += ` Author:${filters.author}`;
+    if (filters.journal) filterStr += ` Journal:${filters.journal}`;
+    if (filters.subject) filterStr += ` Subject:${filters.subject}`;
+  }
+
+  return (converted + filterStr).trim();
 }
