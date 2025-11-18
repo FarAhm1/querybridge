@@ -1,0 +1,338 @@
+{
+  "PubMed": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*",
+      "notes": "Cannot be used inside phrases; must have \u22654 chars before *"
+    },
+    "wildcards": "Not supported",
+    "field_searching": {
+      "title": "[Title]",
+      "abstract": "[Abstract]",
+      "title_abstract": "[Title/Abstract]",
+      "author": "[Author]",
+      "mesh": "[MeSH Terms]"
+    },
+    "controlled_vocabulary": "MeSH",
+    "proximity_search": "Not supported",
+    "nesting": "Supports parentheses"
+  },
+  "Scopus": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "AND NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?",
+      "multiple_characters": "*"
+    },
+    "field_searching": {
+      "title_abstract_keywords": "TITLE-ABS-KEY(\"term\")",
+      "title": "TITLE(\"term\")",
+      "author": "AUTHLAST(\"Smith\")"
+    },
+    "proximity_search": {
+      "near": "W/n"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "WebOfScience": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?",
+      "one_or_no_character": "$"
+    },
+    "field_searching": {
+      "topic": "TS=(\"term\")",
+      "title": "TI=(\"term\")",
+      "author": "AU=(\"Smith\")"
+    },
+    "proximity_search": {
+      "near": "NEAR/n",
+      "same_sentence": "SAME"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "JSTOR": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "abstract": "ab:(\"term\")",
+      "title": "ti:(\"term\")",
+      "author": "au:(\"term\")"
+    },
+    "proximity_search": {
+      "near": "~n"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "EBSCOhost": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?",
+      "multiple_characters": "*"
+    },
+    "field_searching": {
+      "title": "TI \"term\"",
+      "abstract": "AB \"term\"",
+      "subject": "SU \"term\""
+    },
+    "proximity_search": {
+      "near": "Nn",
+      "adjacent": "Wn"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "ProQuest": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "title": "TI(\"term\")",
+      "abstract": "AB(\"term\")",
+      "subject": "SU(\"term\")"
+    },
+    "proximity_search": {
+      "adjacent": "ADJn",
+      "near": "NEAR/n"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "IEEE_Xplore": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*",
+      "notes": "Not allowed inside phrases"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "metadata": "\"term\":metadata",
+      "title": "\"term\":title",
+      "abstract": "\"term\":abstract"
+    },
+    "proximity_search": "Not officially supported",
+    "nesting": "Supports parentheses"
+  },
+  "ERIC": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "title": "title:\"term\"",
+      "descriptor": "descriptor:\"term\"",
+      "author": "author:\"term\""
+    },
+    "controlled_vocabulary": "ERIC Thesaurus",
+    "proximity_search": "Not supported",
+    "nesting": "Supports parentheses"
+  },
+  "APA_PsycInfo": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "title": "TI \"term\"",
+      "abstract": "AB \"term\"",
+      "subject": "DE \"term\""
+    },
+    "controlled_vocabulary": "APA Thesaurus of Psychological Index Terms",
+    "proximity_search": {
+      "near": "Nn"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "ScienceDirect": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "title": "TITLE(term)",
+      "abstract": "ABSTRACT(term)",
+      "keywords": "KEYWORDS(term)"
+    },
+    "proximity_search": {
+      "near": "term1 W/n term2"
+    },
+    "nesting": "Supports parentheses"
+  },
+  "arXiv": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": "Not supported",
+    "wildcards": "Not supported",
+    "field_searching": {
+      "title": "ti:\"term\"",
+      "author": "au:\"term\"",
+      "abstract": "abs:\"term\"",
+      "category": "cat:\"cs.AI\""
+    },
+    "proximity_search": "Not supported",
+    "nesting": "Supports parentheses"
+  },
+  "SSRN": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": "Not documented",
+    "field_searching": {
+      "title": "title:\"term\"",
+      "author": "author:\"term\"",
+      "abstract": "abstract:\"term\""
+    },
+    "proximity_search": "Not supported",
+    "nesting": "Supports parentheses"
+  },
+  "GoogleScholar": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": "Limited (Google auto-expands terms)",
+    "wildcards": {
+      "single_character": "*"
+    },
+    "field_searching": {
+      "title_only": "allintitle: term",
+      "author": "author:\"Smith\""
+    },
+    "proximity_search": {
+      "near": "term1 AROUND(n) term2"
+    },
+    "nesting": "Limited"
+  },
+  "SpringerLink": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "title": "title:\"term\"",
+      "author": "name:\"Smith\""
+    },
+    "proximity_search": "Not supported",
+    "nesting": "Supports parentheses"
+  },
+  "PQDT_Dissertations_Theses": {
+    "boolean_operators": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "phrase_searching": "Use double quotes",
+    "truncation": {
+      "symbol": "*"
+    },
+    "wildcards": {
+      "single_character": "?"
+    },
+    "field_searching": {
+      "title": "TI(\"term\")",
+      "advisor": "ADV(\"term\")",
+      "school": "SC(\"term\")"
+    },
+    "proximity_search": {
+      "near": "NEAR/n",
+      "adjacent": "ADJn"
+    },
+    "nesting": "Supports parentheses"
+  }
+}

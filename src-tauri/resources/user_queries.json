@@ -1,0 +1,8 @@
+[
+  {
+    "id": "example-1",
+    "name": "Cardio sample",
+    "database": "pubmed",
+    "raw": "(\"heart failure\" OR cardiac) AND (surgery NOT pediatric)"
+  }
+]
