@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useQueryStore } from '../store/useQueryStore'
+import { Copy, CheckSquare, X } from 'lucide-react'
 
 // Preview: shows current rules for selected DB and live formatted output
 // Also provides a Helper tab with human-friendly guidance from the academic rules file,
@@ -34,26 +35,35 @@ export default function Preview() {
         <div>
           {rule ? (
             <div className="rulebox">
-              <div><strong>AND</strong>: {rule.and}</div>
-              <div><strong>OR</strong>: {rule.or}</div>
-              <div><strong>NOT</strong>: {rule.not}</div>
-              <div><strong>Phrase quote</strong>: {rule.phrase_quote}</div>
+              <h4>Current Database Rules</h4>
+              <div className="rule-grid">
+                <div className="rule-item"><span className="rule-label">AND</span><code>{rule.and}</code></div>
+                <div className="rule-item"><span className="rule-label">OR</span><code>{rule.or}</code></div>
+                <div className="rule-item"><span className="rule-label">NOT</span><code>{rule.not}</code></div>
+                <div className="rule-item"><span className="rule-label">Phrase</span><code>{rule.phrase_quote}</code></div>
+              </div>
             </div>
           ) : (
             <em>Loading rules…</em>
           )}
           <div className="formatted">
-            <h4>Main ({dbLabels[selectedDb] ?? selectedDb})</h4>
-            <code>{formatted || 'Format to see output'}</code>
+            <h4>Formatted Output</h4>
+            <div className="code-output">
+              <code>{formatted || 'Click "Format" to see output here'}</code>
+            </div>
           </div>
 
           {otherDbs.length > 0 && (
             <div className="compare">
               <div className="compare-header">
-                <strong>Compare across databases</strong>
+                <h4>Compare Across Databases</h4>
                 <div className="compare-actions">
-                  <button onClick={selectAllCompare}>Select all</button>
-                  <button onClick={clearCompare}>Clear</button>
+                  <button onClick={selectAllCompare} title="Select all databases" aria-label="Select all databases">
+                    <CheckSquare size={16} />
+                  </button>
+                  <button onClick={clearCompare} title="Clear selection" aria-label="Clear selection">
+                    <X size={16} />
+                  </button>
                 </div>
               </div>
               <ul className="compare-list" aria-label="Databases to compare">
@@ -74,10 +84,14 @@ export default function Preview() {
                 <div className="compare-results">
                   {Object.entries(batchFormatted).map(([db, out]) => (
                     <div className="formatted card" key={db}>
-                      <h4>{dbLabels[db] ?? db}</h4>
-                      <code>{out}</code>
-                      <div className="mini-actions">
-                        <button onClick={() => navigator.clipboard.writeText(out)}>Copy</button>
+                      <div className="card-header">
+                        <h4>{dbLabels[db] ?? db}</h4>
+                        <button onClick={() => navigator.clipboard.writeText(out)} title="Copy to clipboard" aria-label="Copy to clipboard">
+                          <Copy size={16} />
+                        </button>
+                      </div>
+                      <div className="code-output">
+                        <code>{out}</code>
                       </div>
                     </div>
                   ))}

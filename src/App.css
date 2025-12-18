@@ -32,23 +32,45 @@
   padding: 1rem;
 }
 
+.editor h3 { margin-top: 0; margin-bottom: 1rem; font-size: 1.25rem; }
 .editor .row { margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.editor label { font-weight: 600; }
-.editor textarea { width: 100%; resize: vertical; }
-.editor input, .editor select, .editor textarea { padding: 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: inherit; }
+.editor label { font-weight: 600; font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+.editor textarea { width: 100%; resize: vertical; font-family: 'Courier New', monospace; }
+.editor input, .editor select, .editor textarea { padding: 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.2); color: inherit; }
+.editor input:focus, .editor select:focus, .editor textarea:focus { border-color: rgba(100,108,255,0.5); outline: none; }
 .editor .actions { display: flex; gap: 0.5rem; }
 .editor .mini-actions { margin-top: 0.5rem; }
-.error { color: #ff6b6b; font-weight: 600; }
+.editor .mini-actions button { padding: 0.4rem; display: inline-flex; align-items: center; justify-content: center; min-width: auto; }
+.editor .mini-actions button:hover { transform: scale(1.05); }
+.editor .section-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 1.25rem 0; }
+.editor .save-section .save-controls { display: flex; gap: 0.5rem; }
+.editor .save-section .save-controls input { flex: 1; }
+.error { color: #ff6b6b; font-weight: 600; padding: 0.5rem; background: rgba(255,107,107,0.1); border-radius: 6px; border-left: 3px solid #ff6b6b; }
 
-.saved h3, .preview h3 { margin-top: 0; }
+.saved h3, .preview h3 { margin-top: 0; margin-bottom: 1rem; font-size: 1.25rem; }
+.saved .empty-state { text-align: center; padding: 2rem 1rem; color: rgba(255,255,255,0.5); }
+.saved .empty-state em { display: block; margin-bottom: 0.5rem; font-size: 1.1rem; }
+.saved .empty-state p { margin: 0; font-size: 0.9rem; }
 .saved ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.saved .item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.5rem 0.75rem; }
-.saved .meta { display: flex; align-items: center; gap: 0.5rem; }
-.saved .db { opacity: 0.8; font-size: 0.9rem; }
+.saved .item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.5rem 0.75rem; background: rgba(255,255,255,0.02); transition: all 0.2s; }
+.saved .item:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+.saved .meta { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; min-width: 0; }
+.saved .meta strong { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.saved .db-badge { display: inline-block; padding: 0.15rem 0.5rem; background: rgba(100,108,255,0.2); border: 1px solid rgba(100,108,255,0.3); border-radius: 999px; font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+.saved .actions { display: flex; gap: 0.4rem; }
+.saved .actions button { padding: 0.4rem; display: inline-flex; align-items: center; justify-content: center; min-width: auto; }
+.saved .actions button:hover { transform: scale(1.05); }
 
-.preview .rulebox { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
-.preview .formatted { border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 0.75rem; }
-.preview code { white-space: pre-wrap; word-break: break-word; display: block; }
+.preview .rulebox { margin-bottom: 1rem; }
+.preview .rulebox h4 { margin: 0 0 0.75rem 0; font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,0.85); }
+.preview .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.5rem; }
+.preview .rule-item { padding: 0.5rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; display: flex; flex-direction: column; gap: 0.25rem; }
+.preview .rule-label { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.5px; }
+.preview .rule-item code { font-size: 0.9rem; color: rgba(100,255,150,0.9); }
+.preview .formatted { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.preview .formatted h4 { margin: 0 0 0.5rem 0; font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,0.85); }
+.preview .code-output { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 0.75rem; }
+.preview code { white-space: pre-wrap; word-break: break-word; display: block; font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.5; }
 
 /* Tabs */
 .preview .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
@@ -56,18 +78,26 @@
 .preview .tab.active { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.35); }
 
 /* Compare UI */
-.preview .compare { margin-top: 0.75rem; }
-.preview .compare-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.preview .compare { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.preview .compare-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.preview .compare-header h4 { margin: 0; font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,0.85); }
 .preview .compare-actions { display: flex; gap: 0.5rem; }
+.preview .compare-actions button { padding: 0.4rem; display: inline-flex; align-items: center; justify-content: center; min-width: auto; }
+.preview .compare-actions button:hover { transform: scale(1.05); }
 .preview .compare-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
 .preview .chk { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(255,255,255,0.1); padding: 0.25rem 0.5rem; border-radius: 6px; }
 
 /* New: vertical list for compare databases */
-.preview .compare-list { list-style: none; padding: 0; margin: 0 0 0.5rem 0; display: flex; flex-direction: column; gap: 0.35rem; max-height: 220px; overflow: auto; }
-.preview .compare-list li label { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; }
-.preview .compare-list input[type="checkbox"] { margin: 0; }
-.preview .compare-list .db-label { flex: 1; }
-.preview .compare-results { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
-.preview .formatted.card { border: 1px dashed rgba(255,255,255,0.2); padding: 0.5rem; border-radius: 8px; }
+.preview .compare-list { list-style: none; padding: 0; margin: 0 0 0.75rem 0; display: flex; flex-direction: column; gap: 0.35rem; max-height: 220px; overflow: auto; }
+.preview .compare-list li label { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; cursor: pointer; transition: all 0.2s; background: rgba(255,255,255,0.02); }
+.preview .compare-list li label:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+.preview .compare-list input[type="checkbox"] { margin: 0; cursor: pointer; }
+.preview .compare-list .db-label { flex: 1; font-size: 0.9rem; }
+.preview .compare-results { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+.preview .formatted.card { border: 1px solid rgba(255,255,255,0.15); padding: 0.75rem; border-radius: 8px; background: rgba(255,255,255,0.02); }
+.preview .formatted.card .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.preview .formatted.card .card-header h4 { margin: 0; font-size: 0.9rem; font-weight: 600; }
+.preview .formatted.card .card-header button { padding: 0.4rem; display: inline-flex; align-items: center; justify-content: center; min-width: auto; }
+.preview .formatted.card .card-header button:hover { transform: scale(1.05); }
 .preview .helper ul { margin: 0; padding-left: 1.1rem; }
 .preview .helper .note { opacity: 0.8; font-size: 0.9rem; }
