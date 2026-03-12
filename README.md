@@ -1,6 +1,6 @@
 # QueryBridge (Tauri + React + TypeScript)
 
-Desktop app to create, format, preview, and save boolean search queries for PubMed, Scopus, ScienceDirect, and Web of Science.
+Desktop app to create, format, preview, and save search queries for PubMed, Scopus, ScienceDirect, and Web of Science.
 
 Frontend: React + TypeScript + Vite
 Backend/runtime: Tauri (Rust)
