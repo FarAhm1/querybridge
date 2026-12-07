@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.github
+.gitignore
+.DS_Store
+.vscode
+.idea
+*.log
+Dockerfile
+.dockerignore
